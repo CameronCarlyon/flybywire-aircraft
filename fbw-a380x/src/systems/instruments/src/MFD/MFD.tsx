@@ -166,6 +166,8 @@ export class MfdComponent
 
   private readonly activePageRef = FSComponent.createRef<HTMLDivElement>();
 
+  private readonly activePageDisplay = Subject.create('');
+
   private activePage: VNode | null = null;
 
   private readonly activeHeaderRef = FSComponent.createRef<HTMLDivElement>();
@@ -264,6 +266,7 @@ export class MfdComponent
         if (page !== undefined) {
           this.uiService.navigateTo(page);
         } else if (key === Key.ClrInfo) {
+          // FIXME The subsystem should handle its own keys once a subsystem layer exists.
           if (this.uiService.activeUri.get().sys === MfdSystem.Atccom) {
             this.props.atcService.clearLatestAtcErrorMessage();
           } else {
@@ -280,11 +283,7 @@ export class MfdComponent
     );
 
     // The cursor must not land on the FMS page whilst PAGE NOT AVAIL is shown.
-    this.subs.push(
-      this.pageNotAvailRef.instance.shown.sub((shown) => {
-        this.activePageRef.instance.style.display = shown ? 'none' : '';
-      }, true),
-    );
+    this.subs.push(this.pageNotAvailRef.instance.shown.pipe(this.activePageDisplay, (shown) => (shown ? 'none' : '')));
 
     this.subs.push(this.fmsDataKnob, this.fmcAIsHealthy, this.fmcBIsHealthy, this.activeFmsSource);
   }
@@ -396,7 +395,7 @@ export class MfdComponent
             visible={this.duplicateNamesOpened}
             fmcService={this.props.fmcService}
           />
-          <div ref={this.activePageRef} class="mfd-navigator-container" />
+          <div ref={this.activePageRef} class="mfd-navigator-container" style={{ display: this.activePageDisplay }} />
           <CcdOffOverlay mouseUsable={this.kccuCursor.ccdOn} />
           <MouseCursor isDoubleScreenMfd side={Subject.create(this.props.captOrFo)} ref={this.mouseCursorRef} />
         </div>
