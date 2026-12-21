@@ -57,6 +57,14 @@ export class Button extends DisplayComponent<ButtonProps> {
 
   private readonly dropdownIsOpened = Subject.create(false);
 
+  private readonly menuBeingMeasured = Subject.create(false);
+
+  private readonly menuShown = MappedSubject.create(
+    SubscribableMapFunctions.or(),
+    this.dropdownIsOpened,
+    this.menuBeingMeasured,
+  );
+
   private readonly menuOpensUpwards = Subject.create(false);
 
   private listNavigation?: DropdownListNavigation;
@@ -85,11 +93,6 @@ export class Button extends DisplayComponent<ButtonProps> {
   private scrollMenuTo(elementIndex: number) {
     // Assume 36px height for each menu item div
     this.dropdownMenuRef.instance.scrollTo({ behavior: 'instant', left: 0, top: elementIndex * 36 });
-  }
-
-  private showMenu(show: boolean) {
-    this.dropdownMenuRef.instance.style.display = show ? 'block' : 'none';
-    this.buttonRef.instance.classList.toggle('opened', show);
   }
 
   public onAfterRender(node: VNode): void {
@@ -133,26 +136,11 @@ export class Button extends DisplayComponent<ButtonProps> {
       }, true),
     );
 
-    // Subscribed before DropdownListNavigation, which needs the menu to be visible.
-    this.subs.push(
-      this.dropdownIsOpened.sub((val) => {
-        this.showMenu(val);
-
-        if (this.props.scrollToMenuItem !== undefined) {
-          this.scrollMenuTo(this.props.scrollToMenuItem.get());
-        }
-
-        if (this.props.dropdownMenuRightAligned) this.dropdownMenuRef.instance.style.right = '0px';
-      }),
-    );
-
     // Menu handling
     if (this.props.menuItems !== undefined) {
-      const menuItems = this.props.menuItems;
-
       this.menuAvailable = MappedSubject.create(
         ([items, disabled, visible]) => items.length > 0 && !disabled && visible,
-        menuItems,
+        this.props.menuItems,
         this.disabled,
         this.visible,
       );
@@ -166,7 +154,7 @@ export class Button extends DisplayComponent<ButtonProps> {
       );
 
       this.subs.push(
-        menuItems.sub((items) => {
+        this.props.menuItems.sub((items) => {
           // Delete dropdownMenuRef's children
           while (this.dropdownMenuRef.instance.firstChild) {
             this.dropdownMenuRef.instance.removeChild(this.dropdownMenuRef.instance.firstChild);
@@ -195,7 +183,7 @@ export class Button extends DisplayComponent<ButtonProps> {
 
           // Check if menu would overflow vertically (i.e. leave screen at the bottom). If so, open menu upwards
           // Open menu for a split second to measure size
-          this.showMenu(true);
+          this.menuBeingMeasured.set(true);
 
           // Check if menu leaves screen at the bottom, reposition if needed
           const boundingRect = this.dropdownMenuRef.instance.getBoundingClientRect();
@@ -206,10 +194,24 @@ export class Button extends DisplayComponent<ButtonProps> {
             this.dropdownMenuRef.instance.style.top = `${Math.round(-boundingRect.height)}px`;
           }
 
-          this.showMenu(this.dropdownIsOpened.get());
+          this.menuBeingMeasured.set(false);
         }, true),
       );
+    }
 
+    this.subs.push(
+      this.dropdownIsOpened.sub(() => {
+        if (this.props.scrollToMenuItem !== undefined) {
+          this.scrollMenuTo(this.props.scrollToMenuItem.get());
+        }
+
+        if (this.props.dropdownMenuRightAligned) this.dropdownMenuRef.instance.style.right = '0px';
+      }),
+    );
+
+    // The menu must scroll on opening before the list navigation reads its position.
+    if (this.props.menuItems !== undefined) {
+      const menuItems = this.props.menuItems;
       this.listNavigation = new DropdownListNavigation(
         this.dropdownIsOpened,
         this.topRef.instance,
@@ -249,7 +251,7 @@ export class Button extends DisplayComponent<ButtonProps> {
       >
         <span
           ref={this.buttonRef}
-          class="mfd-button"
+          class={{ 'mfd-button': true, opened: this.dropdownIsOpened }}
           data-cursor-target
           data-cursor-button
           style={`${this.props.buttonStyle} ${this.props.menuItems && this.props.menuItems.get().length > 0 ? 'padding-right: 5px;' : ''}`}
@@ -272,7 +274,7 @@ export class Button extends DisplayComponent<ButtonProps> {
         <div
           ref={this.dropdownMenuRef}
           class="mfd-dropdown-menu"
-          style={`display: ${this.dropdownIsOpened.get() ? 'block' : 'none'}`}
+          style={{ display: this.menuShown.map((shown) => (shown ? 'block' : 'none')) }}
         />
       </div>
     );

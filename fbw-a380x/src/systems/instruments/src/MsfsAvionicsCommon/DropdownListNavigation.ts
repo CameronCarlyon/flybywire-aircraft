@@ -59,6 +59,7 @@ export class DropdownListNavigation {
       highlightOnOpen?: () => number;
       /** Prevents one press from opening and immediately closing the list. */
       canOpen?: () => boolean;
+      /** The class that identifies each option, if not the dropdown menu's. */
       optionClass?: string;
     } = {},
   ) {

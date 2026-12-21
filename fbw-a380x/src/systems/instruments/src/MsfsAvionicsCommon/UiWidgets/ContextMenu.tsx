@@ -33,6 +33,8 @@ export class ContextMenu extends DisplayComponent<ContextMenuProps> {
 
   private readonly contextMenuRef = FSComponent.createRef<HTMLDivElement>();
 
+  private readonly menuDisplay = this.props.opened.map((opened) => (opened ? 'block' : 'none'));
+
   private listNavigation?: DropdownListNavigation;
 
   public display(x: number, y: number) {
@@ -52,14 +54,8 @@ export class ContextMenu extends DisplayComponent<ContextMenuProps> {
       console.error('ContextMenu: No idPrefix set.');
     }
 
-    // Subscribed before DropdownListNavigation, which needs the menu to be visible.
     this.subs.push(
-      this.props.opened.sub((opened) => {
-        this.contextMenuRef.instance.style.display = opened ? 'block' : 'none';
-      }, true),
-    );
-
-    this.subs.push(
+      this.menuDisplay,
       this.props.values.sub((items) => {
         // Delete contextMenuRef's children
         while (this.contextMenuRef.instance.firstChild) {
@@ -96,7 +92,7 @@ export class ContextMenu extends DisplayComponent<ContextMenuProps> {
   }
 
   render(): VNode {
-    return <div ref={this.contextMenuRef} class="mfd-context-menu" />;
+    return <div ref={this.contextMenuRef} class="mfd-context-menu" style={{ display: this.menuDisplay }} />;
   }
 
   destroy(): void {
