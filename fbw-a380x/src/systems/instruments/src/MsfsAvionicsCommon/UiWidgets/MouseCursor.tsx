@@ -32,9 +32,8 @@ interface CcdOffOverlayProps extends ComponentProps {
 
 const LOCATOR_RADII = [60, 50, 39, 18];
 const LOCATOR_STEP_MS = 150;
-const LOCATOR_LINE_WIDTH = 5;
 
-const HALF_SIZE = Math.ceil(LOCATOR_RADII[0] + LOCATOR_LINE_WIDTH / 2);
+const CANVAS_CENTRE = 63;
 
 // The press must neither move the focus nor close lists.
 function ignorePress(e: MouseEvent): void {
@@ -106,9 +105,9 @@ export class MouseCursor extends DisplayComponent<MouseCursorProps> {
     }
 
     const xOffset =
-      this.props.side.get() === 'FO' && this.props.isDoubleScreenMfd ? x - HALF_SIZE - 878 : x - HALF_SIZE;
+      this.props.side.get() === 'FO' && this.props.isDoubleScreenMfd ? x - CANVAS_CENTRE - 878 : x - CANVAS_CENTRE;
     this.divRef.instance.style.left = `${xOffset}px`;
-    this.divRef.instance.style.top = `${y - HALF_SIZE}px`;
+    this.divRef.instance.style.top = `${y - CANVAS_CENTRE}px`;
   }
 
   hide() {
@@ -142,9 +141,9 @@ export class MouseCursor extends DisplayComponent<MouseCursorProps> {
     return (
       <div ref={this.divRef} class="mfd-mouse-cursor" style="display: none">
         <svg
-          width={2 * HALF_SIZE}
-          height={2 * HALF_SIZE}
-          viewBox={`${-HALF_SIZE} ${-HALF_SIZE} ${2 * HALF_SIZE} ${2 * HALF_SIZE}`}
+          width="126"
+          height="126"
+          viewBox="-63 -63 126 126"
           xmlns="http://www.w3.org/2000/svg"
           style={{ fill: 'none', stroke: this.fillColor }}
         >
@@ -167,7 +166,7 @@ export class MouseCursor extends DisplayComponent<MouseCursorProps> {
             cy="0"
             r={this.locatorRadius.value}
             visibility={this.locatorVisibility}
-            style={`stroke-width: ${LOCATOR_LINE_WIDTH};`}
+            style="stroke-width: 5;"
           />
         </svg>
       </div>
