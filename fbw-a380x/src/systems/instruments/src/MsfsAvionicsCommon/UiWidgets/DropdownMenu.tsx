@@ -117,6 +117,7 @@ export class DropdownMenu extends DisplayComponent<DropdownMenuProps> {
     }
   }
 
+  /** Throws when the typed text is not in the list, so that the field rejects the entry. */
   private onFieldSubmit(text: string) {
     if (!this.readOnly.get()) {
       let error = false;
