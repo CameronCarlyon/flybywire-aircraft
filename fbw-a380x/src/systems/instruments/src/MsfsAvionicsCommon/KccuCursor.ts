@@ -39,7 +39,7 @@ import {
 export type CursorDisplay = Exclude<DisplayName, 'OIT'>;
 
 export type KccuCursorEvents = Record<`kccu_cursor_${EfisSide}`, CursorDisplay> & {
-  /** The KCCU whose CCD the PC mouse last stood in for. */
+  /** The PC mouse acts for the last-used KCCU. */
   kccu_mouse: EfisSide;
 };
 
@@ -90,7 +90,7 @@ export class KccuCursor {
 
   // Input sources
   private readonly keySource: ConsumerSubject<KeySource | null>;
-  public readonly lastMouseKccu: ConsumerSubject<EfisSide | null>;
+  public readonly lastMouseKccu: ConsumerSubject<EfisSide>;
   private displayFocus?: DisplayFocus;
   private readonly subs: Subscription[] = [];
 
@@ -119,7 +119,7 @@ export class KccuCursor {
     this.ccdOn = ConsumerSubject.create(sub.on(`kccu_ccd_available_${side}`).whenChanged(), true);
     this.cursorDisplay = ConsumerSubject.create(sub.on(`kccu_cursor_${side}`), 'MFD');
     this.keySource = ConsumerSubject.create(sub.on(`key_source_${side}`), null);
-    this.lastMouseKccu = ConsumerSubject.create<EfisSide | null>(sub.on('kccu_mouse'), null);
+    this.lastMouseKccu = ConsumerSubject.create<EfisSide>(sub.on('kccu_mouse'), 'L');
     const displayCentres = {
       MFD: { L: { x: 384, y: 512 }, R: { x: 1262, y: 512 } }[side],
       ND: { x: 384, y: 512 },
@@ -255,6 +255,7 @@ export class KccuCursor {
 
   private onKccuKey(key: string, ccd: boolean): void {
     if (this.accepts(key, ccd)) {
+      this.takeMouse();
       publishKey(this.bus, this.side, key, KeySource.Kccu);
     }
   }
@@ -452,13 +453,11 @@ export class MailboxKccus {
       R: this.activeKccu.map((active) => active === 'R'),
     };
     this.mouseKccu = MappedSubject.create(
-      ([lastMouse, active, ccdOnL, ccdOnR]) => {
+      ([lastMouse, ccdOnL, ccdOnR]) => {
         const ccdOn: Record<EfisSide, boolean> = { L: ccdOnL, R: ccdOnR };
-        const preferred = lastMouse ?? active;
-        return [preferred, OTHER_SIDE[preferred]].find((side) => ccdOn[side]) ?? null;
+        return [lastMouse, OTHER_SIDE[lastMouse]].find((side) => ccdOn[side]) ?? null;
       },
       this.kccus.L.lastMouseKccu,
-      this.activeKccu,
       this.kccus.L.ccdOn,
       this.kccus.R.ccdOn,
     );
