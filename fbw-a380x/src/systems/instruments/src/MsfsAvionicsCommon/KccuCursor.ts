@@ -48,7 +48,7 @@ export interface KccuCursorOptions {
   readonly pageKeys?: ReadonlySet<string>;
   readonly actionKeys?: ReadonlySet<string>;
   /** Lets a page (e.g. F-PLN) claim the KCCU arrow keys and wheel; true prevents the KCCU's own move or scroll. */
-  readonly kccuNavigationHandler?: (key: string) => boolean;
+  readonly kccuNavigationHandler?: (key: Key) => boolean;
   readonly dual?: MailboxKccus;
   readonly panning?: () => boolean;
 }
@@ -63,7 +63,7 @@ const OTHER_SIDE: Record<EfisSide, EfisSide> = { L: 'R', R: 'L' };
 
 const CURSOR_CLASS = 'has-cursor';
 
-function isWheel(key: string): boolean {
+function isWheel(key: string): key is Key.WheelUp | Key.WheelDown {
   return key === Key.WheelUp || key === Key.WheelDown;
 }
 

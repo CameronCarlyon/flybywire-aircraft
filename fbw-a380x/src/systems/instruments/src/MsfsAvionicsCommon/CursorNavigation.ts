@@ -47,7 +47,7 @@ const ARROWS: Partial<Record<string, [Gap, Gap]>> = {
   [Key.Down]: [down, offColumn],
 };
 
-export function isArrow(key: string): boolean {
+export function isArrow(key: string): key is Key.Up | Key.Down | Key.Left | Key.Right {
   return ARROWS[key] !== undefined;
 }
 

@@ -29,7 +29,7 @@ import { Footer } from '../../common/Footer';
 
 import { Button, ButtonMenuItem } from '../../../../MsfsAvionicsCommon/UiWidgets/Button';
 import { IconButton } from '../../../../MsfsAvionicsCommon/UiWidgets/IconButton';
-import { listStep } from '../../../../MsfsAvionicsCommon/KeyEvents';
+import { Key, listStep } from '../../../../MsfsAvionicsCommon/KeyEvents';
 import { ContextMenu, ContextMenuElement } from '../../../../MsfsAvionicsCommon/UiWidgets/ContextMenu';
 import { FplnRevisionsMenuType, getRevisionsMenu } from './FplnRevisionsMenu';
 import { DestinationWindow } from './DestinationWindow';
@@ -975,7 +975,7 @@ export class MfdFmsFpln extends FmsFlightPlanPage<MfdFmsFplnProps> {
     }
   }
 
-  public onKccuNavigation(key: string): boolean {
+  public onKccuNavigation(key: Key): boolean {
     const step = listStep(key);
     if (step !== undefined) {
       this.displayFplnFromLineIndex.set(Math.min(this.displayFplnFromLineIndex.get() + step, this.lineData.length));

@@ -12,6 +12,7 @@ import {
 import { AbstractMfdPageProps } from '../../MFD';
 import { dataStatusUri, flightPlanUriPage, fuelAndLoadPage, lateralRevisionHoldPage } from '../../shared/utils';
 import { ActivePageTitleBar } from './ActivePageTitleBar';
+import { Key } from '../../../MsfsAvionicsCommon/KeyEvents';
 
 export abstract class FmsPage<T extends AbstractMfdPageProps = AbstractMfdPageProps> extends LifecycleComponent<T> {
   // Make sure to collect all subscriptions here, otherwise page navigation doesn't work.
@@ -62,7 +63,7 @@ export abstract class FmsPage<T extends AbstractMfdPageProps = AbstractMfdPagePr
   }
 
   /** Lets a page (e.g. F-PLN) claim the KCCU arrow keys and wheel; true prevents the KCCU's own move or scroll. */
-  public onKccuNavigation(_key: string): boolean {
+  public onKccuNavigation(_key: Key): boolean {
     return false;
   }
 
