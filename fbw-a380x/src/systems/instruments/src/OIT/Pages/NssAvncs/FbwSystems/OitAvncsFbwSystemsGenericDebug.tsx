@@ -93,7 +93,6 @@ export abstract class OitAvncsFbwSystemsGenericDebug extends DestroyableComponen
               numberOfDigitsForInputField={5}
               alignLabels="center"
               hEventConsumer={this.props.container.hEventConsumer}
-              interactionMode={this.props.container.interactionMode}
             />
           </div>
         </div>

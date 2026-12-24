@@ -1071,7 +1071,6 @@ export class MfdFmsFplnVertRev extends FmsFlightPlanPage<MfdFmsFplnVertRevProps>
                         tmpyActive={this.tmpyActive}
                         errorHandler={(e) => this.props.fmcService.master.showFmsErrorMessage(e.type, e.details)}
                         hEventConsumer={this.props.mfd.hEventConsumer}
-                        interactionMode={this.props.mfd.interactionMode}
                       />
                     </div>
                   </div>
@@ -1100,7 +1099,6 @@ export class MfdFmsFplnVertRev extends FmsFlightPlanPage<MfdFmsFplnVertRevProps>
                       numberOfDigitsForInputField={7}
                       tmpyActive={this.tmpyActive}
                       hEventConsumer={this.props.mfd.hEventConsumer}
-                      interactionMode={this.props.mfd.interactionMode}
                     />
                   </div>
                   <div class="mfd-vert-rev-spd-cstr-line">
@@ -1117,7 +1115,6 @@ export class MfdFmsFplnVertRev extends FmsFlightPlanPage<MfdFmsFplnVertRevProps>
                       tmpyActive={this.tmpyActive}
                       errorHandler={(e) => this.props.fmcService.master.showFmsErrorMessage(e.type, e.details)}
                       hEventConsumer={this.props.mfd.hEventConsumer}
-                      interactionMode={this.props.mfd.interactionMode}
                     />
                     <div class="mfd-vert-rev-clbdes" style={{ visibility: this.altitudeClbDesConstraintVisibility }}>
                       <RadioButtonGroup
@@ -1163,7 +1160,6 @@ export class MfdFmsFplnVertRev extends FmsFlightPlanPage<MfdFmsFplnVertRevProps>
                       enteredByPilot={this.speedLimitPilotEntered}
                       errorHandler={(e) => this.props.fmcService.master.showFmsErrorMessage(e.type, e.details)}
                       hEventConsumer={this.props.mfd.hEventConsumer}
-                      interactionMode={this.props.mfd.interactionMode}
                     />
                     <span class="mfd-label bigger">AT OR BELOW</span>
                     <InputField<number>
@@ -1178,7 +1174,6 @@ export class MfdFmsFplnVertRev extends FmsFlightPlanPage<MfdFmsFplnVertRevProps>
                       tmpyActive={this.tmpyActive}
                       errorHandler={(e) => this.props.fmcService.master.showFmsErrorMessage(e.type, e.details)}
                       hEventConsumer={this.props.mfd.hEventConsumer}
-                      interactionMode={this.props.mfd.interactionMode}
                     />
 
                     <Button
@@ -1230,7 +1225,6 @@ export class MfdFmsFplnVertRev extends FmsFlightPlanPage<MfdFmsFplnVertRevProps>
                       numberOfDigitsForInputField={7}
                       tmpyActive={this.tmpyActive}
                       hEventConsumer={this.props.mfd.hEventConsumer}
-                      interactionMode={this.props.mfd.interactionMode}
                     />
                   </div>
                   <div class="mfd-vert-rev-alt-cstr-line">
@@ -1270,7 +1264,6 @@ export class MfdFmsFplnVertRev extends FmsFlightPlanPage<MfdFmsFplnVertRevProps>
                           tmpyActive={this.tmpyActive}
                           errorHandler={(e) => this.props.fmcService.master.showFmsErrorMessage(e.type, e.details)}
                           hEventConsumer={this.props.mfd.hEventConsumer}
-                          interactionMode={this.props.mfd.interactionMode}
                         />
                       </div>
                       <div ref={this.altWindowValueRef} class="mfd-vert-rev-alt-window-value">
@@ -1381,7 +1374,6 @@ export class MfdFmsFplnVertRev extends FmsFlightPlanPage<MfdFmsFplnVertRevProps>
                                   tmpyActive={this.tmpyActive}
                                   onModified={(newWptIndex) => this.handleCruiseStepWaypointModified(newWptIndex, li)}
                                   hEventConsumer={this.props.mfd.hEventConsumer}
-                                  interactionMode={this.props.mfd.interactionMode}
                                 />
                               </div>
                             </div>
@@ -1398,7 +1390,6 @@ export class MfdFmsFplnVertRev extends FmsFlightPlanPage<MfdFmsFplnVertRevProps>
                                     this.props.fmcService.master?.showFmsErrorMessage(e.type, e.details)
                                   }
                                   hEventConsumer={this.props.mfd.hEventConsumer}
-                                  interactionMode={this.props.mfd.interactionMode}
                                 />
                               </div>
                             </div>

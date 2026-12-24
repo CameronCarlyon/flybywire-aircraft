@@ -183,7 +183,6 @@ export class InsertNextWptFromWindow extends DisplayComponent<InsertNextWptFromW
                 onModified={(i, text) => this.onModified(i, text)}
                 numberOfDigitsForInputField={7}
                 hEventConsumer={this.props.mfd.hEventConsumer}
-                interactionMode={this.props.mfd.interactionMode}
               />
             </div>
           </div>

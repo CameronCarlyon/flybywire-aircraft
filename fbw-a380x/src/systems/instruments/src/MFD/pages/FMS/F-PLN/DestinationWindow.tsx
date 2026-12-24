@@ -94,7 +94,6 @@ export class DestinationWindow extends DisplayComponent<DestinationWindowProps> 
                 alignText="center"
                 errorHandler={(e) => this.props.mfd.showFmsErrorMessage(e.type)}
                 hEventConsumer={this.props.mfd.hEventConsumer}
-                interactionMode={this.props.mfd.interactionMode}
               />
             </div>
           </div>

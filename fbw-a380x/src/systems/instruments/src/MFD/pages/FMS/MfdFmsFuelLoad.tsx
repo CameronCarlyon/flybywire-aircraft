@@ -475,7 +475,6 @@ export class MfdFmsFuelLoad extends FmsFlightPlanPage<MfdFmsFuelLoadProps> {
                 containerStyle="width: 150px;"
                 errorHandler={(e) => this.props.fmcService.master.showFmsErrorMessage(e.type, e.details)}
                 hEventConsumer={this.props.mfd.hEventConsumer}
-                interactionMode={this.props.mfd.interactionMode}
               />
               <div class="mfd-label mfd-spacing-right fuelLoad">ZFWCG</div>
               <InputField<number, number, false>
@@ -494,7 +493,6 @@ export class MfdFmsFuelLoad extends FmsFlightPlanPage<MfdFmsFuelLoadProps> {
                 containerStyle="width: 125px;"
                 errorHandler={(e) => this.props.fmcService.master.showFmsErrorMessage(e.type, e.details)}
                 hEventConsumer={this.props.mfd.hEventConsumer}
-                interactionMode={this.props.mfd.interactionMode}
               />
             </div>
             <div ref={this.blockLineRef} class="mfd-fms-fuel-load-block-line">
@@ -514,7 +512,6 @@ export class MfdFmsFuelLoad extends FmsFlightPlanPage<MfdFmsFuelLoadProps> {
                 containerStyle="width: 150px;"
                 errorHandler={(e) => this.props.fmcService.master.showFmsErrorMessage(e.type, e.details)}
                 hEventConsumer={this.props.mfd.hEventConsumer}
-                interactionMode={this.props.mfd.interactionMode}
               />
               <div style="display: flex; flex: 1; justify-content: center;">
                 <Button
@@ -554,7 +551,6 @@ export class MfdFmsFuelLoad extends FmsFlightPlanPage<MfdFmsFuelLoadProps> {
                     containerStyle="width: 150px;"
                     errorHandler={(e) => this.props.fmcService.master.showFmsErrorMessage(e.type, e.details)}
                     hEventConsumer={this.props.mfd.hEventConsumer}
-                    interactionMode={this.props.mfd.interactionMode}
                   />
                 </div>
                 <div />
@@ -598,7 +594,6 @@ export class MfdFmsFuelLoad extends FmsFlightPlanPage<MfdFmsFuelLoadProps> {
                     containerStyle="width: 150px;"
                     errorHandler={(e) => this.props.fmcService.master.showFmsErrorMessage(e.type, e.details)}
                     hEventConsumer={this.props.mfd.hEventConsumer}
-                    interactionMode={this.props.mfd.interactionMode}
                   />
                 </div>
                 <div style="margin-bottom: 20px; margin-left: 5px;">
@@ -623,7 +618,6 @@ export class MfdFmsFuelLoad extends FmsFlightPlanPage<MfdFmsFuelLoadProps> {
                     containerStyle="width: 120px;"
                     errorHandler={(e) => this.props.fmcService.master.showFmsErrorMessage(e.type, e.details)}
                     hEventConsumer={this.props.mfd.hEventConsumer}
-                    interactionMode={this.props.mfd.interactionMode}
                   />
                 </div>
 
@@ -645,7 +639,6 @@ export class MfdFmsFuelLoad extends FmsFlightPlanPage<MfdFmsFuelLoadProps> {
                     containerStyle="width: 150px;"
                     errorHandler={(e) => this.props.fmcService.master.showFmsErrorMessage(e.type, e.details)}
                     hEventConsumer={this.props.mfd.hEventConsumer}
-                    interactionMode={this.props.mfd.interactionMode}
                   />
                 </div>
                 <div style="display: flex; justify-content: center; margin-bottom: 20px;">
@@ -674,7 +667,6 @@ export class MfdFmsFuelLoad extends FmsFlightPlanPage<MfdFmsFuelLoadProps> {
                     containerStyle="width: 150px;"
                     errorHandler={(e) => this.props.fmcService.master.showFmsErrorMessage(e.type, e.details)}
                     hEventConsumer={this.props.mfd.hEventConsumer}
-                    interactionMode={this.props.mfd.interactionMode}
                   />
                 </div>
                 <div style="margin-bottom: 20px; margin-left: 5px;">
@@ -698,7 +690,6 @@ export class MfdFmsFuelLoad extends FmsFlightPlanPage<MfdFmsFuelLoadProps> {
                     containerStyle="width: 120px;"
                     errorHandler={(e) => this.props.fmcService.master.showFmsErrorMessage(e.type, e.details)}
                     hEventConsumer={this.props.mfd.hEventConsumer}
-                    interactionMode={this.props.mfd.interactionMode}
                   />
                 </div>
               </div>
@@ -723,7 +714,6 @@ export class MfdFmsFuelLoad extends FmsFlightPlanPage<MfdFmsFuelLoadProps> {
                     containerStyle="width: 75px;"
                     errorHandler={(e) => this.props.fmcService.master.showFmsErrorMessage(e.type, e.details)}
                     hEventConsumer={this.props.mfd.hEventConsumer}
-                    interactionMode={this.props.mfd.interactionMode}
                   />
                 </div>
                 <div class="mfd-label mfd-spacing-right middleGridSmall">MODE</div>
@@ -738,7 +728,6 @@ export class MfdFmsFuelLoad extends FmsFlightPlanPage<MfdFmsFuelLoadProps> {
                     numberOfDigitsForInputField={7}
                     alignLabels="center"
                     hEventConsumer={this.props.mfd.hEventConsumer}
-                    interactionMode={this.props.mfd.interactionMode}
                   />
                 </div>
                 <div class="mfd-label mfd-spacing-right middleGridSmall">CI</div>
@@ -759,7 +748,6 @@ export class MfdFmsFuelLoad extends FmsFlightPlanPage<MfdFmsFuelLoadProps> {
                     containerStyle="width: 75px;"
                     errorHandler={(e) => this.props.fmcService.master.showFmsErrorMessage(e.type, e.details)}
                     hEventConsumer={this.props.mfd.hEventConsumer}
-                    interactionMode={this.props.mfd.interactionMode}
                   />
                 </div>
                 <div
@@ -777,7 +765,6 @@ export class MfdFmsFuelLoad extends FmsFlightPlanPage<MfdFmsFuelLoadProps> {
                     containerStyle="width: 150px;"
                     errorHandler={(e) => this.props.fmcService.master.showFmsErrorMessage(e.type, e.details)}
                     hEventConsumer={this.props.mfd.hEventConsumer}
-                    interactionMode={this.props.mfd.interactionMode}
                   />
                 </div>
                 <div class="mfd-label mfd-spacing-right middleGridSmall">TOW</div>
@@ -878,7 +865,6 @@ export class MfdFmsFuelLoad extends FmsFlightPlanPage<MfdFmsFuelLoadProps> {
                     containerStyle="width: 150px;"
                     errorHandler={(e) => this.props.fmcService.master.showFmsErrorMessage(e.type, e.details)}
                     hEventConsumer={this.props.mfd.hEventConsumer}
-                    interactionMode={this.props.mfd.interactionMode}
                   />
                 </div>
                 <div class="mfd-label" style="margin-bottom: 5px; text-align: center;">

@@ -26,7 +26,7 @@ import { OitFltOpsFooter } from './Pages/FltOps/OitFltOpsFooter';
 import { OisLaptop } from './OisLaptop';
 import { OitSimvars } from './OitSimvarPublisher';
 import { keyEvents } from '../MsfsAvionicsCommon/KeyEvents';
-import { InteractionMode, discardWithin } from '../MsfsAvionicsCommon/DisplayFocus';
+import { discardWithin } from '../MsfsAvionicsCommon/DisplayFocus';
 import { OitFltOpsLoadingScreen } from './Pages/FltOps/OitFltOpsLoadingScreen';
 import { OitFltOpsLogin } from './Pages/FltOps/OitFltOpsLogin';
 
@@ -60,10 +60,6 @@ export abstract class OitFltOpsContainer extends DisplayComponent<OitFltOpsConta
   }
 
   public readonly hEventConsumer = keyEvents(this.props.bus, this.props.side);
-
-  public get interactionMode(): Subscribable<InteractionMode> {
-    return this.props.displayUnitRef.instance.interactionMode;
-  }
 
   private readonly topRef = FSComponent.createRef<HTMLDivElement>();
 

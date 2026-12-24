@@ -20,7 +20,7 @@ import {
 import { DropdownListNavigation } from '../DropdownListNavigation';
 import { announceValidated, InputField } from './InputField';
 import { KeyUse } from '../KeyEvents';
-import { DisplayFocus, InteractionMode } from '../DisplayFocus';
+import { DisplayFocus } from '../DisplayFocus';
 import { DropdownFieldFormat } from '../../MFD/pages/common/DataEntryFormats';
 
 interface DropdownMenuProps extends ComponentProps {
@@ -39,8 +39,6 @@ interface DropdownMenuProps extends ComponentProps {
   tmpyActive?: Subscribable<boolean>;
   /** The relevant pilot side's key inputs. */
   hEventConsumer: Consumer<string>;
-  /** @deprecated Unused, as `DisplayFocus` decides which PC keys the dropdown takes. */
-  interactionMode?: Subscribable<InteractionMode>;
 
   /**
    * Indicates whether the user is allowed to type a dropdown value rather than selecting from the list.
@@ -330,7 +328,6 @@ export class DropdownMenu extends DisplayComponent<DropdownMenuProps> {
               handleFocusBlurExternally
               tmpyActive={this.tmpyActive}
               hEventConsumer={this.props.hEventConsumer}
-              interactionMode={this.props.interactionMode}
               errorHandler={() => {}}
             />
           </div>

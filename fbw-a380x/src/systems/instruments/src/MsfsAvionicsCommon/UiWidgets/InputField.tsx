@@ -20,7 +20,7 @@ import { DataEntryFormat } from '../../MFD/pages/common/DataEntryFormats';
 import { A380FmsError } from '../../MFD/shared/A380FmsError';
 import { FmsError, FmsErrorType } from '@fmgc/FmsError';
 import { isEntryCharacter, Key, KeyUse, usesKey } from '../KeyEvents';
-import { DisplayFocus, InteractionMode } from '../DisplayFocus';
+import { DisplayFocus } from '../DisplayFocus';
 
 export const ENTRY_VALIDATED = 'entryvalidated';
 
@@ -66,8 +66,6 @@ export interface InputFieldProps<T, U = T, S = T extends U ? true : false> exten
   tmpyActive?: Subscribable<boolean>;
   /** The relevant pilot side's key inputs. */
   hEventConsumer: Consumer<string>;
-  /** @deprecated Unused, as `DisplayFocus` decides which PC keys the field takes. */
-  interactionMode?: Subscribable<InteractionMode>;
 
   /** Additional class */
   class?: string;

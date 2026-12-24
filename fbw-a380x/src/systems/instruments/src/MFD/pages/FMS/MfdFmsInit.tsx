@@ -431,7 +431,6 @@ export class MfdFmsInit extends FmsFlightPlanPage<MfdFmsInitProps> {
                 canBeCleared={false}
                 errorHandler={(e) => this.props.fmcService.master.showFmsErrorMessage(e.type, e.details)}
                 hEventConsumer={this.props.mfd.hEventConsumer}
-                interactionMode={this.props.mfd.interactionMode}
               />
               <Button
                 label="ACFT STATUS"
@@ -470,7 +469,6 @@ export class MfdFmsInit extends FmsFlightPlanPage<MfdFmsInitProps> {
                 disabled={this.cityPairDisabled}
                 errorHandler={(e) => this.props.fmcService.master.showFmsErrorMessage(e.type, e.details)}
                 hEventConsumer={this.props.mfd.hEventConsumer}
-                interactionMode={this.props.mfd.interactionMode}
               />
               <div class="mfd-label init-space-lr">TO</div>
               <InputField<string>
@@ -492,7 +490,6 @@ export class MfdFmsInit extends FmsFlightPlanPage<MfdFmsInitProps> {
                 disabled={this.cityPairDisabled}
                 errorHandler={(e) => this.props.fmcService.master.showFmsErrorMessage(e.type, e.details)}
                 hEventConsumer={this.props.mfd.hEventConsumer}
-                interactionMode={this.props.mfd.interactionMode}
               />
               <div class="mfd-label init-space-lr">ALTN</div>
               <InputField<string>
@@ -521,7 +518,6 @@ export class MfdFmsInit extends FmsFlightPlanPage<MfdFmsInitProps> {
                 alignText="center"
                 errorHandler={(e) => this.props.fmcService.master.showFmsErrorMessage(e.type, e.details)}
                 hEventConsumer={this.props.mfd.hEventConsumer}
-                interactionMode={this.props.mfd.interactionMode}
               />
             </div>
             <div class="mfd-fms-init-line">
@@ -536,7 +532,6 @@ export class MfdFmsInit extends FmsFlightPlanPage<MfdFmsInitProps> {
                 disabled={Subject.create(true)} // TODO
                 errorHandler={(e) => this.props.fmcService.master.showFmsErrorMessage(e.type, e.details)}
                 hEventConsumer={this.props.mfd.hEventConsumer}
-                interactionMode={this.props.mfd.interactionMode}
               />
               <Button
                 disabled={true}
@@ -556,7 +551,6 @@ export class MfdFmsInit extends FmsFlightPlanPage<MfdFmsInitProps> {
                 alignText="center"
                 errorHandler={(e) => this.props.fmcService.master.showFmsErrorMessage(e.type, e.details)}
                 hEventConsumer={this.props.mfd.hEventConsumer}
-                interactionMode={this.props.mfd.interactionMode}
               />
               <Button
                 label="ALTN RTE SEL"
@@ -579,7 +573,6 @@ export class MfdFmsInit extends FmsFlightPlanPage<MfdFmsInitProps> {
                 class="mfd-init-crz-fl"
                 errorHandler={(e) => this.props.fmcService.master.showFmsErrorMessage(e.type, e.details)}
                 hEventConsumer={this.props.mfd.hEventConsumer}
-                interactionMode={this.props.mfd.interactionMode}
               />
               <div class="mfd-label init-input-field" style="width: auto;">
                 CRZ TEMP
@@ -600,7 +593,6 @@ export class MfdFmsInit extends FmsFlightPlanPage<MfdFmsInitProps> {
                 alignText="center"
                 errorHandler={(e) => this.props.fmcService.master.showFmsErrorMessage(e.type, e.details)}
                 hEventConsumer={this.props.mfd.hEventConsumer}
-                interactionMode={this.props.mfd.interactionMode}
               />
             </div>
 
@@ -623,7 +615,6 @@ export class MfdFmsInit extends FmsFlightPlanPage<MfdFmsInitProps> {
                 numberOfDigitsForInputField={7}
                 alignLabels="center"
                 hEventConsumer={this.props.mfd.hEventConsumer}
-                interactionMode={this.props.mfd.interactionMode}
               />
               <div class="mfd-label init-input-field" style="width: auto;">
                 TROPO
@@ -644,7 +635,6 @@ export class MfdFmsInit extends FmsFlightPlanPage<MfdFmsInitProps> {
                 alignText="flex-end"
                 errorHandler={(e) => this.props.fmcService.master.showFmsErrorMessage(e.type, e.details)}
                 hEventConsumer={this.props.mfd.hEventConsumer}
-                interactionMode={this.props.mfd.interactionMode}
               />
             </div>
             <div class="mfd-fms-init-line trip-wind">
@@ -671,7 +661,6 @@ export class MfdFmsInit extends FmsFlightPlanPage<MfdFmsInitProps> {
                   alignText="center"
                   errorHandler={(e) => this.props.fmcService.master.showFmsErrorMessage(e.type, e.details)}
                   hEventConsumer={this.props.mfd.hEventConsumer}
-                  interactionMode={this.props.mfd.interactionMode}
                 />
                 <InputField<number, number, false>
                   dataEntryFormat={new TripWindFormat()}
@@ -689,7 +678,6 @@ export class MfdFmsInit extends FmsFlightPlanPage<MfdFmsInitProps> {
                   alignText={this.tripWindTextAlign}
                   errorHandler={(e) => this.props.fmcService.master.showFmsErrorMessage(e.type, e.details)}
                   hEventConsumer={this.props.mfd.hEventConsumer}
-                  interactionMode={this.props.mfd.interactionMode}
                 />
               </div>
               <Button

@@ -1063,7 +1063,6 @@ export class MfdFmsWindPage extends FmsFlightPlanPage<MfdFmsWindProps> {
                           }}
                           errorHandler={(e) => this.props.fmcService.master.showFmsErrorMessage(e.type, e.details)}
                           hEventConsumer={this.props.mfd.hEventConsumer}
-                          interactionMode={this.props.mfd.interactionMode}
                           dataEntryFormat={
                             new WindAltitudeFormat(this.transitionAltitude, false, this.departureElevation)
                           }
@@ -1087,7 +1086,6 @@ export class MfdFmsWindPage extends FmsFlightPlanPage<MfdFmsWindProps> {
                           }}
                           errorHandler={(e) => this.props.fmcService.master.showFmsErrorMessage(e.type, e.details)}
                           hEventConsumer={this.props.mfd.hEventConsumer}
-                          interactionMode={this.props.mfd.interactionMode}
                           dataEntryFormat={new WindDirectionFormat()}
                           value={this.displayedClimbWindDirections[value]}
                           canBeCleared={true}
@@ -1103,7 +1101,6 @@ export class MfdFmsWindPage extends FmsFlightPlanPage<MfdFmsWindProps> {
                           }}
                           errorHandler={(e) => this.props.fmcService.master.showFmsErrorMessage(e.type, e.details)}
                           hEventConsumer={this.props.mfd.hEventConsumer}
-                          interactionMode={this.props.mfd.interactionMode}
                           dataEntryFormat={new WindSpeedFormat()}
                           value={this.displayedClimbWindSpeeds[value]}
                           canBeCleared={true}
@@ -1151,7 +1148,6 @@ export class MfdFmsWindPage extends FmsFlightPlanPage<MfdFmsWindProps> {
                       numberOfDigitsForInputField={7}
                       alignLabels="center"
                       hEventConsumer={this.props.mfd.hEventConsumer}
-                      interactionMode={this.props.mfd.interactionMode}
                     />
                   </div>
                   <div class="mfd-fms-wind-page-buttons-container">
@@ -1210,7 +1206,6 @@ export class MfdFmsWindPage extends FmsFlightPlanPage<MfdFmsWindProps> {
                           }}
                           errorHandler={(e) => this.props.fmcService.master.showFmsErrorMessage(e.type, e.details)}
                           hEventConsumer={this.props.mfd.hEventConsumer}
-                          interactionMode={this.props.mfd.interactionMode}
                           dataEntryFormat={new WindFlightLevelFormat()}
                           value={this.displayedCruiseWindFlightLevels[value]}
                           canBeCleared={false}
@@ -1231,7 +1226,6 @@ export class MfdFmsWindPage extends FmsFlightPlanPage<MfdFmsWindProps> {
                           }}
                           errorHandler={(e) => this.props.fmcService.master.showFmsErrorMessage(e.type, e.details)}
                           hEventConsumer={this.props.mfd.hEventConsumer}
-                          interactionMode={this.props.mfd.interactionMode}
                           dataEntryFormat={new WindDirectionFormat()}
                           value={this.displayedCruiseWindDirections[value]}
                           canBeCleared={true}
@@ -1248,7 +1242,6 @@ export class MfdFmsWindPage extends FmsFlightPlanPage<MfdFmsWindProps> {
                           }}
                           errorHandler={(e) => this.props.fmcService.master.showFmsErrorMessage(e.type, e.details)}
                           hEventConsumer={this.props.mfd.hEventConsumer}
-                          interactionMode={this.props.mfd.interactionMode}
                           dataEntryFormat={new WindSpeedFormat()}
                           value={this.displayedCruiseWindSpeeds[value]}
                           canBeCleared={true}
@@ -1279,7 +1272,6 @@ export class MfdFmsWindPage extends FmsFlightPlanPage<MfdFmsWindProps> {
                     disabled={true}
                     errorHandler={(e) => this.props.fmcService.master.showFmsErrorMessage(e.type, e.details)}
                     hEventConsumer={this.props.mfd.hEventConsumer}
-                    interactionMode={this.props.mfd.interactionMode}
                     dataEntryFormat={new FlightLevelFormat()}
                     canBeCleared={true}
                     value={this.cruiseTemperatureFlightLevel}
@@ -1292,7 +1284,6 @@ export class MfdFmsWindPage extends FmsFlightPlanPage<MfdFmsWindProps> {
                     disabled={true}
                     errorHandler={(e) => this.props.fmcService.master.showFmsErrorMessage(e.type, e.details)}
                     hEventConsumer={this.props.mfd.hEventConsumer}
-                    interactionMode={this.props.mfd.interactionMode}
                     dataEntryFormat={new TemperatureFormat()}
                     canBeCleared={true}
                     value={this.cruiseTemperature}
@@ -1341,7 +1332,6 @@ export class MfdFmsWindPage extends FmsFlightPlanPage<MfdFmsWindProps> {
                           }}
                           errorHandler={(e) => this.props.fmcService.master.showFmsErrorMessage(e.type, e.details)}
                           hEventConsumer={this.props.mfd.hEventConsumer}
-                          interactionMode={this.props.mfd.interactionMode}
                           dataEntryFormat={new WindAltitudeFormat(this.transitionLevel, true, this.arrivalElevation)}
                           value={this.displayedDescentWindAltitudes[value]}
                           canBeCleared={true}
@@ -1366,7 +1356,6 @@ export class MfdFmsWindPage extends FmsFlightPlanPage<MfdFmsWindProps> {
                           }}
                           errorHandler={(e) => this.props.fmcService.master.showFmsErrorMessage(e.type, e.details)}
                           hEventConsumer={this.props.mfd.hEventConsumer}
-                          interactionMode={this.props.mfd.interactionMode}
                           dataEntryFormat={new WindDirectionFormat()}
                           value={this.displayedDescentWindDirections[value]}
                           canBeCleared={true}
@@ -1382,7 +1371,6 @@ export class MfdFmsWindPage extends FmsFlightPlanPage<MfdFmsWindProps> {
                           }}
                           errorHandler={(e) => this.props.fmcService.master.showFmsErrorMessage(e.type, e.details)}
                           hEventConsumer={this.props.mfd.hEventConsumer}
-                          interactionMode={this.props.mfd.interactionMode}
                           dataEntryFormat={new WindSpeedFormat()}
                           value={this.displayedDescentWindSpeeds[value]}
                           canBeCleared={true}
@@ -1421,7 +1409,6 @@ export class MfdFmsWindPage extends FmsFlightPlanPage<MfdFmsWindProps> {
                         }}
                         errorHandler={(e) => this.props.fmcService.master.showFmsErrorMessage(e.type, e.details)}
                         hEventConsumer={this.props.mfd.hEventConsumer}
-                        interactionMode={this.props.mfd.interactionMode}
                         dataEntryFormat={new WindDirectionFormat()}
                         value={this.alternateWindDirection}
                         canBeCleared={true}
@@ -1436,7 +1423,6 @@ export class MfdFmsWindPage extends FmsFlightPlanPage<MfdFmsWindProps> {
                         tmpyActive={this.draftWindsExist}
                         errorHandler={(e) => this.props.fmcService.master.showFmsErrorMessage(e.type, e.details)}
                         hEventConsumer={this.props.mfd.hEventConsumer}
-                        interactionMode={this.props.mfd.interactionMode}
                         dataEntryFormat={new WindSpeedFormat()}
                         value={this.alternateWindSpeed}
                         disabled={this.alternateWindDisabled}

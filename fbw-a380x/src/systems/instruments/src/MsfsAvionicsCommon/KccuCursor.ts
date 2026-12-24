@@ -77,7 +77,7 @@ function scrollPage(display: HTMLElement, direction: 'up' | 'down', from: { x: n
 
 /** Renders and handles the relevant pilot side's KCCU cursor and keys on one display. */
 export class KccuCursor {
-  public readonly interactionMode: MappedSubscribable<InteractionMode>;
+  private readonly interactionMode: MappedSubscribable<InteractionMode>;
 
   // Power
   public readonly ccdOn: ConsumerSubject<boolean>;

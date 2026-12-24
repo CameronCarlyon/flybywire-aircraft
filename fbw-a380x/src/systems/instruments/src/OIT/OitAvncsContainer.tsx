@@ -22,7 +22,7 @@ import { avncsPageForUrl } from './OitPageDirectory';
 import { OitNotFound } from './Pages/OitNotFound';
 import { OitSimvars } from './OitSimvarPublisher';
 import { keyEvents } from '../MsfsAvionicsCommon/KeyEvents';
-import { InteractionMode, discardWithin } from '../MsfsAvionicsCommon/DisplayFocus';
+import { discardWithin } from '../MsfsAvionicsCommon/DisplayFocus';
 import { OitAvncsHeader } from './Pages/NssAvncs/OitAvncsHeader';
 import { OitAvncsFooter } from './Pages/NssAvncs/OitAvncsFooter';
 import { OitAvncsLoadingScreen } from './Pages/NssAvncs/OitAvncsLoadingScreen';
@@ -55,10 +55,6 @@ export abstract class OitAvncsContainer extends DisplayComponent<OitAvncsContain
   }
 
   public readonly hEventConsumer = keyEvents(this.props.bus, this.props.side);
-
-  public get interactionMode(): Subscribable<InteractionMode> {
-    return this.props.displayUnitRef.instance.interactionMode;
-  }
 
   private readonly topRef = FSComponent.createRef<HTMLDivElement>();
 

@@ -13,7 +13,6 @@ import {
   FSComponent,
   MappedSubject,
   Subject,
-  Subscribable,
   Subscription,
   VNode,
 } from '@microsoft/msfs-sdk';
@@ -22,7 +21,7 @@ import { destroyTree } from '@flybywiresim/msfs-avionics-common';
 
 import { CcdOffOverlay, MouseCursor } from '../MsfsAvionicsCommon/UiWidgets/MouseCursor';
 import { Key, keyEvents } from '../MsfsAvionicsCommon/KeyEvents';
-import { InteractionMode, discardWithin } from '../MsfsAvionicsCommon/DisplayFocus';
+import { discardWithin } from '../MsfsAvionicsCommon/DisplayFocus';
 import { KccuCursor } from '../MsfsAvionicsCommon/KccuCursor';
 
 import { MfdMsgList } from './pages/FMS/MfdMsgList';
@@ -95,9 +94,6 @@ export interface MfdDisplayInterface {
 
   hEventConsumer: Consumer<string>;
 
-  /** @deprecated Only passed to fields, which do not read it. */
-  interactionMode: Subscribable<InteractionMode>;
-
   openMessageList(): void;
 }
 
@@ -161,8 +157,6 @@ export class MfdComponent
       return page instanceof FmsPage && page.onKccuNavigation(key);
     },
   });
-
-  public readonly interactionMode = this.kccuCursor.interactionMode;
 
   private readonly activePageRef = FSComponent.createRef<HTMLDivElement>();
 
