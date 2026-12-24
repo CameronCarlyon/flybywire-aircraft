@@ -3,7 +3,7 @@
 
 import { EventBus, MappedSubject, Subscribable, Subscription } from '@microsoft/msfs-sdk';
 import { EfisSide } from '@flybywiresim/fbw-sdk';
-import { cancelEdit, KeyEvents, KeyUse, usesKey } from './KeyEvents';
+import { Key, KeyEvents, KeyUse, publishKey, usesKey } from './KeyEvents';
 import { SimKeyboardFocus } from './SimKeyboardFocus';
 
 export type DisplayName = 'MFD' | 'ND' | 'MAILBOX' | 'OIT';
@@ -25,10 +25,10 @@ export function focusedWithin(root: Node): HTMLElement | null {
   return focused instanceof HTMLElement && root.contains(focused) ? focused : null;
 }
 
-export function discardWithin(bus: EventBus, side: EfisSide, root: Node): void {
+export function discardEdit(bus: EventBus, side: EfisSide, root: Node): void {
   const focused = focusedWithin(root);
   if (focused) {
-    cancelEdit(bus, side); // ESC discards the entry, but a blur validates it.
+    publishKey(bus, side, Key.Esc, null); // ESC discards the entry, but a blur validates it.
     focused.blur();
   }
 }
@@ -166,7 +166,7 @@ export class DisplayFocus {
 
   public release(): void {
     if (this.operates()) {
-      discardWithin(this.bus, this.side, this.element);
+      discardEdit(this.bus, this.side, this.element);
     }
   }
 

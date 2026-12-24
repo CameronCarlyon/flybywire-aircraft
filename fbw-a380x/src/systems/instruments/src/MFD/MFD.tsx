@@ -21,7 +21,7 @@ import { destroyTree } from '@flybywiresim/msfs-avionics-common';
 
 import { CcdOffOverlay, MouseCursor } from '../MsfsAvionicsCommon/UiWidgets/MouseCursor';
 import { Key, keyEvents } from '../MsfsAvionicsCommon/KeyEvents';
-import { discardWithin } from '../MsfsAvionicsCommon/DisplayFocus';
+import { discardEdit } from '../MsfsAvionicsCommon/DisplayFocus';
 import { KccuCursor } from '../MsfsAvionicsCommon/KccuCursor';
 
 import { MfdMsgList } from './pages/FMS/MfdMsgList';
@@ -287,7 +287,7 @@ export class MfdComponent
       return;
     }
 
-    discardWithin(this.props.bus, this.side, this.topRef.instance);
+    discardEdit(this.props.bus, this.side, this.topRef.instance);
 
     // Remove and destroy old header
     if (this.activeHeaderRef.getOrDefault()) {

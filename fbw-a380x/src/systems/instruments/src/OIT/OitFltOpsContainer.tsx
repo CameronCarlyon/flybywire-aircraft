@@ -26,7 +26,7 @@ import { OitFltOpsFooter } from './Pages/FltOps/OitFltOpsFooter';
 import { OisLaptop } from './OisLaptop';
 import { OitSimvars } from './OitSimvarPublisher';
 import { keyEvents } from '../MsfsAvionicsCommon/KeyEvents';
-import { discardWithin } from '../MsfsAvionicsCommon/DisplayFocus';
+import { discardEdit } from '../MsfsAvionicsCommon/DisplayFocus';
 import { OitFltOpsLoadingScreen } from './Pages/FltOps/OitFltOpsLoadingScreen';
 import { OitFltOpsLogin } from './Pages/FltOps/OitFltOpsLogin';
 
@@ -136,7 +136,7 @@ export abstract class OitFltOpsContainer extends DisplayComponent<OitFltOpsConta
   }
 
   private activeUriChanged(uri: OitUriInformation) {
-    discardWithin(this.props.bus, this.props.side, this.topRef.instance);
+    discardEdit(this.props.bus, this.props.side, this.topRef.instance);
 
     // Remove and destroy old OIT page
     if (this.activePageRef.getOrDefault()) {

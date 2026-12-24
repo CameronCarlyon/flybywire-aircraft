@@ -70,10 +70,6 @@ export function publishKey(bus: EventBus, side: EfisSide, key: string, source: K
   publisher.pub(`key_event_${side}`, key, false, false);
 }
 
-export function cancelEdit(bus: EventBus, side: EfisSide): void {
-  publishKey(bus, side, Key.Esc, null);
-}
-
 export function keyEvents(bus: EventBus, side: EfisSide): Consumer<string> {
   return bus.getSubscriber<KeyEvents>().on(`key_event_${side}`);
 }

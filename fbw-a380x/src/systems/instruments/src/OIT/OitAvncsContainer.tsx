@@ -22,7 +22,7 @@ import { avncsPageForUrl } from './OitPageDirectory';
 import { OitNotFound } from './Pages/OitNotFound';
 import { OitSimvars } from './OitSimvarPublisher';
 import { keyEvents } from '../MsfsAvionicsCommon/KeyEvents';
-import { discardWithin } from '../MsfsAvionicsCommon/DisplayFocus';
+import { discardEdit } from '../MsfsAvionicsCommon/DisplayFocus';
 import { OitAvncsHeader } from './Pages/NssAvncs/OitAvncsHeader';
 import { OitAvncsFooter } from './Pages/NssAvncs/OitAvncsFooter';
 import { OitAvncsLoadingScreen } from './Pages/NssAvncs/OitAvncsLoadingScreen';
@@ -95,7 +95,7 @@ export abstract class OitAvncsContainer extends DisplayComponent<OitAvncsContain
   }
 
   private activeUriChanged(uri: OitUriInformation) {
-    discardWithin(this.props.bus, this.props.side, this.topRef.instance);
+    discardEdit(this.props.bus, this.props.side, this.topRef.instance);
 
     if (
       (uri.uri.match(/nss-avncs\/company-com\/\S*/gm) &&
