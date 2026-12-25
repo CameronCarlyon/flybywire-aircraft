@@ -67,6 +67,7 @@ function isWheel(key: string): key is Key.WheelUp | Key.WheelDown {
   return key === Key.WheelUp || key === Key.WheelDown;
 }
 
+// FIXME Use a shared scroll controller, rather than a DOM lookup and click of the page's scroll buttons.
 function scrollPage(display: HTMLElement, direction: 'up' | 'down', from: { x: number; y: number }): void {
   const button = nearestVisible(display, `[data-page-scroll="${direction}"]`, (candidate) => {
     const { x, y } = centreOf(candidate.getBoundingClientRect());
